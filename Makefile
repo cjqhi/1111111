@@ -1,16 +1,18 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -std=c99 -O2
-LDFLAGS = -lm
 
-TARGET = acpower
+TARGET = tetris
 SRC = main.c
 
 all: $(TARGET)
 
 $(TARGET): $(SRC)
-	$(CC) $(CFLAGS) $(SRC) -o $(TARGET) $(LDFLAGS)
+	$(CC) $(CFLAGS) $(SRC) -o $(TARGET)
+
+selftest: $(TARGET)
+	./$(TARGET) --selftest
 
 clean:
 	rm -f $(TARGET)
 
-.PHONY: all clean
+.PHONY: all selftest clean

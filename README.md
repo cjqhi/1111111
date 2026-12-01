@@ -1,81 +1,74 @@
-# AC Circuit Power Analyzer
+# 俄罗斯方块（C 语言控制台版）
 
-A small C program that analyzes single-phase AC circuit measurements from the
-"AC circuit power measurement" lab (figure 10-2). It computes the power factor,
-phase angle, impedance components, reactive power, and the relative error of
-the measured voltage against the vector sum of the component voltages.
+一个用标准 C 语言（C99）编写的经典俄罗斯方块游戏，可跨平台编译运行。纯 C 代码，无任何第三方图形库依赖。
 
-## Features
+## 功能
 
-- Power factor `cos(φ) = P / (U·I)` with safety clamping
-- Phase angle `φ = acos(cos φ)`
-- Impedance `Z = U / I`, resistance `R = P / I²`, reactance `X = √(Z² − R²)`
-- Apparent power `S = U·I` and reactive power `Q = √(S² − P²)`
-- Theoretical voltage `U_calc = √(UR² + UL²)` and relative error
+- 7 种经典方块：I、O、T、S、Z、J、L，均支持旋转
+- 左右移动、软降、硬降
+- 自动下落，随分数提升难度
+- 消行计分，一次消多行有额外奖励（n 行得 n²×100 分）
+- 游戏结束检测与最终得分显示
+- 内置自检模式，验证所有方块旋转状态
 
-## Files
+## 文件说明
 
-| File      | Description                          |
-|-----------|--------------------------------------|
-| `main.c`  | Full source code (C99)               |
-| `Makefile`| Optional build helper                |
+| 文件 | 说明 |
+|------|------|
+| `main.c` | 完整 C 源码（C99） |
+| `Makefile` | 构建脚本 |
+| `tetris.exe` | Windows 下预编译的可执行程序，可直接双击运行 |
 
-## Build
+## 编译
 
-Using GCC / MinGW / Clang:
+**GCC / MinGW / Clang：**
 
 ```bash
-gcc main.c -o acpower -lm
+gcc main.c -o tetris
 ```
 
-Or simply:
+**使用 make：**
 
 ```bash
 make
 ```
 
-On Windows with MSVC:
+**Windows MSVC：**
 
 ```bat
 cl main.c
 ```
 
-## Run
+## 运行
 
 ```bash
-./acpower
+./tetris              # Linux / macOS / MinGW
+tetris.exe            # Windows（或直接双击仓库里的 tetris.exe）
 ```
 
-Then enter the five measured values when prompted:
+自检模式（验证 7 种方块的 4 种旋转状态都在合法范围内）：
 
-```
-Total voltage   U   (V) : 210.6
-Resistor volt.  UR  (V) : 164.9
-Inductor volt.  UL  (V) : 137.4
-Current         I   (A) : 1.2
-Active power    P   (W) : 180
+```bash
+./tetris --selftest
 ```
 
-The program prints a formatted analysis report with all computed quantities.
+## 操作说明
 
-## Example output
+| 按键 | 功能 |
+|------|------|
+| `A` / `a` | 方块左移 |
+| `D` / `d` | 方块右移 |
+| `W` / `w` | 旋转方块 |
+| `S` / `s` | 软降（加速下落，+1 分/格） |
+| `空格` | 硬降（直接落到底部，+2 分/格） |
+| `Q` / `q` | 退出游戏 |
 
-```
-+-------------------------------+
-|        ANALYSIS RESULT        |
-+-------------------------------+
-  Power factor  cos(phi) :   0.7143
-  Phase angle       phi  :    44.42 deg
-  Impedance            Z  :   175.500 ohm
-  Resistance           R  :   125.000 ohm
-  Reactance            X  :   123.19 ohm
-  Apparent power       S  :   252.720 VA
-  Reactive power       Q  :   177.24 var
-  Calculated voltage Uc  :   214.64 V
-  Relative error        :     1.92 %
-+-------------------------------+
-```
+## 计分规则
 
-## License
+- 软降：每下落一格 +1 分
+- 硬降：每下落一格 +2 分
+- 消行：一次消除 n 行得 n² × 100 分（消 1/2/3/4 行分别得 100/400/900/1600 分）
 
-MIT
+## 许可证
+
+MIT License
